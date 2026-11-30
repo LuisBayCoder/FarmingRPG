@@ -46,6 +46,7 @@ public class NPCMovement : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     [HideInInspector] public bool npcActiveInScene = false;
     [SerializeField] private Component[] componentsToToggle; // Array of components to enable/disable
+    [SerializeField] private GameObject npcChatObject;
     private bool sceneLoaded = false;
     private Coroutine moveToGridPositionRoutine;
 
@@ -237,6 +238,7 @@ public class NPCMovement : MonoBehaviour
             }
         }
 
+        ToggleNPCChatObject(true);
         npcActiveInScene = true;
     }
 
@@ -266,7 +268,30 @@ public class NPCMovement : MonoBehaviour
             }
         }
 
+        ToggleNPCChatObject(false);
         npcActiveInScene = false;
+    }
+
+    private void ToggleNPCChatObject(bool active)
+    {
+        if (npcChatObject == null)
+        {
+            Transform[] childTransforms = GetComponentsInChildren<Transform>(true);
+
+            foreach (Transform childTransform in childTransforms)
+            {
+                if (childTransform.CompareTag("NPCChat") || childTransform.name == "NPCChat")
+                {
+                    npcChatObject = childTransform.gameObject;
+                    break;
+                }
+            }
+        }
+
+        if (npcChatObject != null && npcChatObject.activeSelf != active)
+        {
+            npcChatObject.SetActive(active);
+        }
     }
 
     public void EnemyAfterSceneLoad()
