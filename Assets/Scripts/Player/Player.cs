@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,6 +12,7 @@ public class Player : SingletonMonobehaviour<Player>, ISaveable
     private AnimationOverrides animationOverrides;
     private GridCursor gridCursor;
     private Cursor cursor;
+    private PixelCrushers.DialogueSystem.ProximitySelector proximitySelector;
 
     // Movement Parameters
     private float xInput;
@@ -122,6 +123,7 @@ public class Player : SingletonMonobehaviour<Player>, ISaveable
     {
         gridCursor = FindObjectOfType<GridCursor>();
         cursor = FindObjectOfType<Cursor>();
+        proximitySelector = GetComponent<PixelCrushers.DialogueSystem.ProximitySelector>();
         useToolAnimationPause = new WaitForSeconds(Settings.useToolAnimationPause);
         liftToolAnimationPause = new WaitForSeconds(Settings.liftToolAnimationPause);
         pickAnimationPause = new WaitForSeconds(Settings.pickAnimationPause);
@@ -134,6 +136,8 @@ public class Player : SingletonMonobehaviour<Player>, ISaveable
 
     private void Update()
     {
+        UpdateNPCProximitySelection();
+
         #region Player Input
 
         if (!PlayerInputIsDisabled)
@@ -163,6 +167,46 @@ public class Player : SingletonMonobehaviour<Player>, ISaveable
     private void FixedUpdate()
     {
         PlayerMovement();
+    }
+
+    private void UpdateNPCProximitySelection()
+    {
+        if (proximitySelector == null)
+        {
+            return;
+        }
+
+        Collider2D[] chatColliders = Physics2D.OverlapCircleAll(
+            transform.position,
+            10f,
+            1 << 8);
+
+        PixelCrushers.DialogueSystem.Usable nearestUsable = null;
+        float nearestDistance = float.MaxValue;
+
+        foreach (Collider2D chatCollider in chatColliders)
+        {
+            if (chatCollider == null || !chatCollider.enabled)
+            {
+                continue;
+            }
+
+            PixelCrushers.DialogueSystem.Usable usable =
+                chatCollider.GetComponent<PixelCrushers.DialogueSystem.Usable>();
+            if (usable == null || !usable.enabled || !usable.gameObject.activeInHierarchy)
+            {
+                continue;
+            }
+
+            float distance = Vector2.Distance(transform.position, usable.transform.position);
+            if (distance <= usable.maxUseDistance && distance < nearestDistance)
+            {
+                nearestUsable = usable;
+                nearestDistance = distance;
+            }
+        }
+
+        proximitySelector.CurrentUsable = nearestUsable;
     }
 
     private void PlayerMovement()

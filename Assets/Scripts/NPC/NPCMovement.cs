@@ -280,7 +280,9 @@ public class NPCMovement : MonoBehaviour
 
             foreach (Transform childTransform in childTransforms)
             {
-                if (childTransform.CompareTag("NPCChat") || childTransform.name == "NPCChat")
+                if (childTransform.CompareTag("NPCChat") ||
+                    childTransform.name == "NPCChat" ||
+                    childTransform.name.StartsWith("NPCChat_", StringComparison.Ordinal))
                 {
                     npcChatObject = childTransform.gameObject;
                     break;
@@ -288,9 +290,24 @@ public class NPCMovement : MonoBehaviour
             }
         }
 
-        if (npcChatObject != null && npcChatObject.activeSelf != active)
+        if (npcChatObject != null)
         {
-            npcChatObject.SetActive(active);
+            if (npcChatObject.activeSelf != active)
+            {
+                npcChatObject.SetActive(active);
+            }
+
+            Collider2D[] chatColliders = npcChatObject.GetComponentsInChildren<Collider2D>(true);
+            foreach (Collider2D chatCollider in chatColliders)
+            {
+                chatCollider.enabled = active;
+            }
+
+            PixelCrushers.DialogueSystem.Usable usable = npcChatObject.GetComponentInChildren<PixelCrushers.DialogueSystem.Usable>(true);
+            if (usable != null)
+            {
+                usable.enabled = active;
+            }
         }
     }
 
@@ -446,7 +463,15 @@ public class NPCMovement : MonoBehaviour
         npcCurrentGridPosition = GetGridPosition(transform.position);
         npcNextGridPosition = npcCurrentGridPosition;
         SetIdleAnimation();
-        SetNPCActiveInScene();
+
+        if (npcCurrentScene.ToString() == SceneManager.GetActiveScene().name)
+        {
+            SetNPCActiveInScene();
+        }
+        else
+        {
+            SetNPCInactiveInScene();
+        }
     }
 
     public void Pause()

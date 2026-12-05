@@ -13785,10 +13785,10 @@ Camera:
   m_FocalLength: 50
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.09166667
-    y: 0
-    width: 0.8166667
-    height: 1.0005791
+    x: 0
+    y: 0.11996251
+    width: 0.89667255
+    height: 0.66101795
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -20668,8 +20668,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   overrideName: 
-  overrideUseMessage: Press E to use
-  maxUseDistance: 30
+  overrideUseMessage: (spacebar to interact)
+  maxUseDistance: 2
   events:
     onSelect:
       m_PersistentCalls:
@@ -29055,7 +29055,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1117205232}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 42f17d3292d455242a47944a59dea99c, type: 3}
   m_Name: 
@@ -29069,7 +29069,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1117205232}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 624654ff0a68ee844994f728ddf3d991, type: 3}
   m_Name: 
@@ -29079,7 +29079,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   distanceFrom: 0
-  maxSelectionDistance: 100
+  maxSelectionDistance: 3
   runRaycasts: 0
   raycastAll: 0
   useDefaultGUI: 0
