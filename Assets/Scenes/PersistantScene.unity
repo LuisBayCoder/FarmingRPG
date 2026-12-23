@@ -6865,6 +6865,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d6978d4cc7abf2d409de2c50cf7078ac, type: 2}
   - {fileID: 11400000, guid: 7c6eb93e659108740b74cf134358788b, type: 2}
   - {fileID: 11400000, guid: e604f01a47acd2e4aa0e0043a2a601f1, type: 2}
+  - {fileID: 11400000, guid: d655930e72cd11345beb13ffae88b775, type: 2}
   dugGround:
   - {fileID: 11400000, guid: f2af1bbfbc8020a4aa4ab287dfb1c012, type: 2}
   - {fileID: 11400000, guid: 5f12de48f0fdaa44c80000063e53c711, type: 2}
@@ -13870,9 +13871,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 0
-    height: 0
+    y: 0.1443299
+    width: 1.0015969
+    height: 0.809747
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -30011,7 +30012,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 1580769084}
   startingSceneName: 0
-  listNonStartingSceneNames: 0100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c000000
+  listNonStartingSceneNames: 0100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d000000
 --- !u!1001 &1149569021
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71593,7 +71594,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1, y: -5.9999695}
+  m_AnchoredPosition: {x: -1, y: -5.9999847}
   m_SizeDelta: {x: -18, y: -32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2069951182

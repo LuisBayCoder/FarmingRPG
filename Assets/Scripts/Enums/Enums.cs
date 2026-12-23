@@ -97,7 +97,8 @@ public enum SceneName
     Scene10_Dungeon,
     Scene11_Town,
     Scene12_Bar,
-    Scene13_TheOldFarm
+    Scene13_TheOldFarm,
+    Scene14_TheOldFarmRoom_1
 }
 
 public enum Season
