@@ -98,7 +98,8 @@ public enum SceneName
     Scene11_Town,
     Scene12_Bar,
     Scene13_TheOldFarm,
-    Scene14_TheOldFarmRoom_1
+    Scene14_TheOldFarmRoom_1,
+    Scene15_TheOldFarmRoom_2
 }
 
 public enum Season
