@@ -7,6 +7,8 @@ public class SceneTeleport : MonoBehaviour
 {
     [SerializeField] private SceneName sceneNameGoto = SceneName.Scene1_Farm;
     [SerializeField] private Vector3 scenePositionGoto = new Vector3();
+    [SerializeField] private bool useSceneXWhenZero = false;
+    [SerializeField] private bool useSceneYWhenZero = false;
 
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -17,9 +19,11 @@ public class SceneTeleport : MonoBehaviour
         {
             //  Calculate players new position
 
-            float xPosition = Mathf.Approximately(scenePositionGoto.x, 0f) ? player.transform.position.x : scenePositionGoto.x;
+            bool useCurrentX = Mathf.Approximately(scenePositionGoto.x, 0f) && !useSceneXWhenZero;
+            float xPosition = useCurrentX ? player.transform.position.x : scenePositionGoto.x;
 
-            float yPosition = Mathf.Approximately(scenePositionGoto.y, 0f) ? player.transform.position.y : scenePositionGoto.y;
+            bool useCurrentY = Mathf.Approximately(scenePositionGoto.y, 0f) && !useSceneYWhenZero;
+            float yPosition = useCurrentY ? player.transform.position.y : scenePositionGoto.y;
 
             float zPosition = 0f;
 
